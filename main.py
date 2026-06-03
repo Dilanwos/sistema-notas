@@ -1,6 +1,6 @@
 # ===== main.py =====
 
-from notas import calcular_promedio, clasificar_nota
+from notas import reporte
 
 def main():
     notas = []
@@ -11,13 +11,12 @@ def main():
         nota = float(input(f"Ingrese la nota #{i + 1}: "))
         notas.append(nota)
 
-    promedio = calcular_promedio(notas)
-    clasificacion = clasificar_nota(promedio)
+    resultado = reporte(notas)
 
     print("\n===== RESULTADOS =====")
-    print(f"Notas: {notas}")
-    print(f"Promedio: {promedio:.2f}")
-    print(f"Clasificación: {clasificacion}")
+    print(f"Notas: {resultado['notas']}")
+    print(f"Promedio: {resultado['promedio']:.2f}")
+    print(f"Clasificación: {resultado['clasificacion']}")
 
 if __name__ == "__main__":
     main()
