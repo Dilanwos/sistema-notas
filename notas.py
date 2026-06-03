@@ -1,6 +1,5 @@
 # =====notas.py====
 
-
 def calcular_promedio(notas):
     """
     Calcula el promedio de una lista de notas.
@@ -48,4 +47,17 @@ def reporte(notas):
         "promedio": round(promedio, 2),
         "clasificacion": clasificar_nota(promedio),
         "aprobado": esta_aprobado(promedio),
+
+
+def reporte(notas):
+    """
+    Genera un reporte con el promedio y la clasificación.
+    """
+    promedio = calcular_promedio(notas)
+    clasificacion = clasificar_nota(promedio)
+
+    return {
+        "notas": notas,
+        "promedio": round(promedio, 2),
+        "clasificacion": clasificacion
     }
